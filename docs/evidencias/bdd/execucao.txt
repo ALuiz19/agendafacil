@@ -1,0 +1,75 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Arthur Luiz\agendafacil-worktrees\api\.venv\Scripts\python.exe
+rootdir: C:\Users\Arthur Luiz\agendafacil-worktrees\api
+configfile: pytest.ini
+plugins: anyio-4.16.0, bdd-9.0.1
+collecting ... collected 6 items
+
+tests/bdd/test_agendamento.py::test_agendamento_realizado_com_sucesso <- .venv\Lib\site-packages\pytest_bdd\scenario.py 
+Funcionalidade: Realizar agendamento
+    Cenário: Agendamento realizado com sucesso
+        Dado que o serviço "Corte de cabelo" está cadastrado
+        Dado que o horário de amanhã às 10:00 está disponível para "Corte de cabelo"
+        Quando o cliente "Maria" solicita "Corte de cabelo" para amanhã às 10:00
+        Então o sistema deve responder com o status 201
+        E o agendamento deve estar com o status "ACTIVE"
+    PASSED
+
+
+tests/bdd/test_agendamento.py::test_agendamento_para_data_passada_é_rejeitado <- .venv\Lib\site-packages\pytest_bdd\scenario.py 
+Funcionalidade: Realizar agendamento
+    Cenário: Agendamento para data passada é rejeitado
+        Dado que o serviço "Corte de cabelo" está cadastrado
+        Quando o cliente "Maria" solicita "Corte de cabelo" para ontem às 10:00
+        Então o sistema deve responder com o status 422
+        E deve informar o erro "PAST_DATE"
+        E nenhum agendamento deve ter sido gravado
+    PASSED
+
+
+tests/bdd/test_agendamento.py::test_impedir_horário_conflitante_considerando_a_duração_do_serviço[10:30-409] <- .venv\Lib\site-packages\pytest_bdd\scenario.py 
+Funcionalidade: Realizar agendamento
+    Esquema do Cenário: Impedir horário conflitante considerando a duração do serviço
+        Dado que o serviço "Corte de cabelo" está cadastrado
+        Dado que existe um agendamento ativo de "Corte de cabelo" para amanhã às 10:00
+        Quando o cliente "Pedro" solicita "Barba" para amanhã às 10:30
+        Então o sistema deve responder com o status 409
+    PASSED
+
+
+tests/bdd/test_agendamento.py::test_impedir_horário_conflitante_considerando_a_duração_do_serviço[11:00-201] <- .venv\Lib\site-packages\pytest_bdd\scenario.py 
+Funcionalidade: Realizar agendamento
+    Esquema do Cenário: Impedir horário conflitante considerando a duração do serviço
+        Dado que o serviço "Corte de cabelo" está cadastrado
+        Dado que existe um agendamento ativo de "Corte de cabelo" para amanhã às 10:00
+        Quando o cliente "Pedro" solicita "Barba" para amanhã às 11:00
+        Então o sistema deve responder com o status 201
+    PASSED
+
+
+tests/bdd/test_cancelamento.py::test_cancelar_agendamento_libera_o_horário <- .venv\Lib\site-packages\pytest_bdd\scenario.py 
+Funcionalidade: Cancelar agendamento
+    Cenário: Cancelar agendamento libera o horário
+        Dado que o serviço "Corte de cabelo" está cadastrado
+        E que existe um agendamento ativo de "Corte de cabelo" para amanhã às 10:00
+        Quando o cliente solicita o cancelamento desse agendamento
+        Então o sistema deve responder com o status 200
+        E o agendamento deve estar com o status "CANCELLED"
+        E o horário de amanhã às 10:00 deve voltar a aceitar agendamentos de "Corte de cabelo"
+    PASSED
+
+
+tests/bdd/test_cancelamento.py::test_cancelar_agendamento_já_cancelado <- .venv\Lib\site-packages\pytest_bdd\scenario.py 
+Funcionalidade: Cancelar agendamento
+    Cenário: Cancelar agendamento já cancelado
+        Dado que o serviço "Corte de cabelo" está cadastrado
+        E que existe um agendamento ativo de "Corte de cabelo" para amanhã às 10:00
+        Dado que esse agendamento já foi cancelado
+        Quando o cliente solicita o cancelamento desse agendamento
+        Então o sistema deve responder com o status 409
+        E deve informar o erro "ALREADY_CANCELLED"
+    PASSED
+
+
+- generated json file: C:\Users\Arthur Luiz\agendafacil-worktrees\api\docs\evidencias\bdd\cucumber.json -
+============================== 6 passed in 0.28s ==============================
