@@ -100,8 +100,13 @@ uvicorn app.main:app --reload
 
 ```bash
 docker build -t agendafacil .
-docker run -p 8000:8000 agendafacil
+docker run -p 8000:8000 -v agendafacil-data:/data agendafacil
 ```
+
+- A API fica em http://localhost:8000/docs, como na execução local.
+- O banco SQLite fica em `/data` dentro do container. Com o volume `agendafacil-data`, os agendamentos continuam lá mesmo se o container for recriado. Sem `-v`, eles sobrevivem a um `docker restart`, mas se perdem quando o container é removido.
+- O container roda em UTC, mas a API usa sempre o horário de Brasília (`America/Sao_Paulo`) para decidir o que é "passado" e montar a disponibilidade.
+- Verificado com Docker 29.5: build, `GET /services`, criação, conflito (409), disponibilidade, cancelamento, Swagger e persistência após `docker restart`.
 
 ## Executar os testes
 
