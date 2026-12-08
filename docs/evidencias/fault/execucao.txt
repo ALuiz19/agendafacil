@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Arthur Luiz\agendafacil-worktrees\api\.venv\Scripts\python.exe
+rootdir: C:\Users\Arthur Luiz\agendafacil-worktrees\api
+configfile: pytest.ini
+plugins: anyio-4.16.0, bdd-9.0.1
+collecting ... collected 5 items
+
+tests/fault/test_fault_availability.py::test_read_failure_returns_503_not_empty_slots PASSED [ 20%]
+tests/fault/test_fault_cancel.py::test_cancel_failure_keeps_appointment_active PASSED [ 40%]
+tests/fault/test_fault_cancel.py::test_cancel_failure_keeps_slot_occupied PASSED [ 60%]
+tests/fault/test_fault_create.py::test_persist_failure_returns_503_and_saves_nothing PASSED [ 80%]
+tests/fault/test_fault_create.py::test_slot_is_not_left_locked_after_persist_failure PASSED [100%]
+
+============================== 5 passed in 0.26s ==============================
